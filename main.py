@@ -19,8 +19,13 @@ def main() -> None:
         raise ValueError("TEXT must be non-blank and 1-1000 characters")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(TEXT)
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    if written != TEXT:
+        raise ValueError("entry.txt read-back differs from TEXT")
 
 
 if __name__ == "__main__":
